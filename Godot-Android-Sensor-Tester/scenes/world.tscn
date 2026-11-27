@@ -2,75 +2,183 @@
 
 [ext_resource type="PackedScene" uid="uid://1nxk8sd17s3y" path="res://scenes/label_n_text.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://dx4nqgsvm6hxd" path="res://scripts/world.gd" id="1_rwgxs"]
+[ext_resource type="Script" path="res://scripts/ui/line_graph.gd" id="2_graph"]
+[ext_resource type="Script" path="res://scripts/ui/spectrogram.gd" id="3_spectro"]
 
-[node name="World" type="Node2D" unique_id=537297691]
+[node name="World" type="Control" unique_id=537297691]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_rwgxs")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1673434116]
-offset_right = 718.0
-offset_bottom = 193.0
+[node name="Margin" type="MarginContainer" parent="." unique_id=1673434116]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 24
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1866105992]
+[node name="Scroll" type="ScrollContainer" parent="Margin" unique_id=1938274651]
 layout_mode = 2
-size_flags_horizontal = 4
-alignment = 1
-metadata/_edit_group_ = true
-metadata/_edit_use_anchors_ = true
+horizontal_scroll_mode = 0
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=869098235]
-layout_mode = 2
-text = "Small app to test Sensors"
-
-[node name="HBoxAccelMagneto" type="HBoxContainer" parent="VBoxContainer" unique_id=303452828]
-layout_mode = 2
-
-[node name="VBoxLeft" type="VBoxContainer" parent="VBoxContainer/HBoxAccelMagneto" unique_id=1455380853]
+[node name="Content" type="VBoxContainer" parent="Margin/Scroll" unique_id=1866105992]
 layout_mode = 2
 size_flags_horizontal = 3
-metadata/_edit_group_ = true
-metadata/_edit_use_anchors_ = true
+theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=696136603]
+[node name="Title" type="Label" parent="Margin/Scroll/Content" unique_id=869098235]
 layout_mode = 2
-text = "Accelerometer"
+text = "Small app to test Sensors"
+horizontal_alignment = 1
 
-[node name="LPFEnable" type="CheckBox" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=1664810335]
+[node name="HBoxAccelMagneto" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=303452828]
+layout_mode = 2
+
+[node name="VBoxLeft" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxAccelMagneto" unique_id=1455380853]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=696136603]
+layout_mode = 2
+text = "Accelerometer (m/s²)"
+
+[node name="LPFEnable" type="CheckBox" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=1664810335]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Enable Low Pass Filter"
 
-[node name="AccX" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=1493567957 instance=ExtResource("1_nnsk1")]
+[node name="AccX" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=1493567957 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AccY" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=1709910562 instance=ExtResource("1_nnsk1")]
+[node name="AccY" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=1709910562 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AccZ" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=468839635 instance=ExtResource("1_nnsk1")]
+[node name="AccZ" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=468839635 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AccMagnitude" parent="VBoxContainer/HBoxAccelMagneto/VBoxLeft" unique_id=603349398 instance=ExtResource("1_nnsk1")]
+[node name="AccMagnitude" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxLeft" unique_id=603349398 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VBoxRight" type="VBoxContainer" parent="VBoxContainer/HBoxAccelMagneto" unique_id=570697446]
+[node name="VBoxRight" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxAccelMagneto" unique_id=570697446]
 layout_mode = 2
 size_flags_horizontal = 3
-metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxAccelMagneto/VBoxRight" unique_id=221522812]
+[node name="Label" type="Label" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxRight" unique_id=221522812]
 layout_mode = 2
-text = "Magnetometer"
+text = "Magnetometer (µT)"
 
-[node name="ui_mag_x" parent="VBoxContainer/HBoxAccelMagneto/VBoxRight" unique_id=268033 instance=ExtResource("1_nnsk1")]
+[node name="MagX" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxRight" unique_id=268033 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
-sensor_name = "Max X"
 
-[node name="ui_mag_y" parent="VBoxContainer/HBoxAccelMagneto/VBoxRight" unique_id=806069954 instance=ExtResource("1_nnsk1")]
+[node name="MagY" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxRight" unique_id=806069954 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
-sensor_name = "Max X"
 
-[node name="ui_mag_z" parent="VBoxContainer/HBoxAccelMagneto/VBoxRight" unique_id=2116348751 instance=ExtResource("1_nnsk1")]
+[node name="MagZ" parent="Margin/Scroll/Content/HBoxAccelMagneto/VBoxRight" unique_id=2116348751 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
 layout_mode = 2
-sensor_name = "Max X"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1728446246]
+[node name="HBoxGyroGravity" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=1203948571]
+layout_mode = 2
+
+[node name="VBoxLeft" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxGyroGravity" unique_id=884213907]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxLeft" unique_id=1390482117]
+layout_mode = 2
+text = "Gyroscope (rad/s)"
+
+[node name="GyroX" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxLeft" unique_id=431907265 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GyroY" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxLeft" unique_id=1748203396 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GyroZ" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxLeft" unique_id=962017384 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxRight" type="VBoxContainer" parent="Margin/Scroll/Content/HBoxGyroGravity" unique_id=1574390218]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxRight" unique_id=307156442]
+layout_mode = 2
+text = "Gravity (m/s²)"
+
+[node name="GravX" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxRight" unique_id=1820471935 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GravY" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxRight" unique_id=659302148 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GravZ" parent="Margin/Scroll/Content/HBoxGyroGravity/VBoxRight" unique_id=1105738260 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GraphTitle" type="Label" parent="Margin/Scroll/Content" unique_id=1450927113]
+layout_mode = 2
+text = "Accelerometer axes (last 5 s)"
+
+[node name="AccelGraph" type="Control" parent="Margin/Scroll/Content" unique_id=1672039584]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+script = ExtResource("2_graph")
+
+[node name="SpectroHeader" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=518204736]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Scroll/Content/SpectroHeader" unique_id=1290384756]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vibration spectrogram"
+
+[node name="SpectroChannel" type="OptionButton" parent="Margin/Scroll/Content/SpectroHeader" unique_id=740192835]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Spectrogram" type="Control" parent="Margin/Scroll/Content" unique_id=2039481726]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+script = ExtResource("3_spectro")
+
+[node name="RecordRow" type="HBoxContainer" parent="Margin/Scroll/Content" unique_id=1183746290]
+layout_mode = 2
+
+[node name="RecordButton" type="Button" parent="Margin/Scroll/Content/RecordRow" unique_id=394857102]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Start recording"
+
+[node name="RecordStatus" type="Label" parent="Margin/Scroll/Content/RecordRow" unique_id=1928374650]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="QuitButton" type="Button" parent="Margin/Scroll/Content" unique_id=1728446246]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"

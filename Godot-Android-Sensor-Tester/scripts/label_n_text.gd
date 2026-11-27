@@ -5,7 +5,7 @@ extends HBoxContainer
 @export var value: float = 0.0
 
 @onready var label : Label = $Label
-@onready var text_edit : TextEdit = $TextEdit
+@onready var value_label : Label = $Value
 
 func _ready():
 	set_sensor_name(sensor_name)
@@ -16,4 +16,4 @@ func set_sensor_name(new_name: String):
 
 func update_value(new_value: float):
 	# Using 'f' format for 3 decimal places
-	text_edit.text = "%.3f" % new_value
+	value_label.text = "%.3f" % new_value

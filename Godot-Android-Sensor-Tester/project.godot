@@ -15,6 +15,10 @@ run/main_scene="uid://c63okpciymjjd"
 config/features=PackedStringArray("4.6")
 config/icon="uid://bwl1oq7ukerik"
 
+[autoload]
+
+SensorHub="*res://scripts/core/sensor_hub.gd"
+
 [display]
 
 window/size/viewport_width=720
