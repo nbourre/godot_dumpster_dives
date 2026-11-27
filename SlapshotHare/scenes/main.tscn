@@ -1,0 +1,222 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/title_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_winter.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/moose_sheet.png" id="3_moose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hare_sheet.png" id="4_hare"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu_move.wav" id="5_move"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu_select.wav" id="6_select"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.14, 0.25, 0.84)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.84, 0.28, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.14, 0.29, 0.48, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78, 0.91, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+
+[node name="TitleMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BgWinter" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MoosePreview" type="Sprite2D" parent="."]
+position = Vector2(180, 500)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("3_moose")
+hframes = 4
+
+[node name="HarePreview" type="Sprite2D" parent="."]
+position = Vector2(1105, 515)
+scale = Vector2(-0.85, 0.85)
+texture = ExtResource("4_hare")
+hframes = 5
+
+[node name="TitleBanner" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 26.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="TitleBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.1, 0.18, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "SLAPSHOT HARE"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="TitleBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.18, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Édition Borne Arcade — Cryptides & Faune Canadienne"
+horizontal_alignment = 1
+
+[node name="CenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -175.0
+offset_right = 330.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="CenterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="CenterPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MenuItems" type="VBoxContainer" parent="CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="BtnSolo" type="Button" parent="CenterPanel/Margin/VBox/MenuItems"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+text = "1 JOUEUR"
+
+[node name="BtnVersus2P" type="Button" parent="CenterPanel/Margin/VBox/MenuItems"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+text = "2 JOUEURS — DUEL (3 Lancers)"
+
+[node name="BtnBonusFactor" type="Button" parent="CenterPanel/Margin/VBox/MenuItems"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+text = "FACTEUR BONUS : ◀ NORMAL (×1) ▶"
+
+[node name="BtnImpulseMode" type="Button" parent="CenterPanel/Margin/VBox/MenuItems"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+text = "IMPULSION BONUS : ◀ DÉSACTIVÉE ▶"
+
+[node name="BtnQuit" type="Button" parent="CenterPanel/Margin/VBox/MenuItems"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn")
+text = "QUITTER"
+
+[node name="RecordsHeader" type="Label" parent="CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.93, 1, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "MEILLEURS RECORDS :"
+horizontal_alignment = 1
+
+[node name="ScoresBox" type="HBoxContainer" parent="CenterPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="BestNoneLabel" type="Label" parent="CenterPanel/Margin/VBox/ScoresBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "PUR : 0.0 m"
+
+[node name="BestNormalLabel" type="Label" parent="CenterPanel/Margin/VBox/ScoresBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "NORMAL : 0.0 m"
+
+[node name="BestChaosLabel" type="Label" parent="CenterPanel/Margin/VBox/ScoresBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "FOLIE : 0.0 m"
+
+[node name="ControlsHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "[HAUT/BAS] Menu   •   [GAUCHE/DROITE] Options   •   [A / ESPACE] Jouer   •   [F11] Plein écran"
+horizontal_alignment = 1
+
+[node name="SfxMove" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_move")
+
+[node name="SfxSelect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_select")

@@ -1,0 +1,240 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world_drawer.gd" id="2_drawer"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_winter.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/moose_sheet.png" id="4_moose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hare_sheet.png" id="5_hare"]
+[ext_resource type="AudioStream" path="res://assets/audio/jump.wav" id="6_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/slapshot.wav" id="7_slapshot"]
+[ext_resource type="AudioStream" path="res://assets/audio/bounce_snow.wav" id="8_bounce"]
+[ext_resource type="AudioStream" path="res://assets/audio/faceplant.wav" id="9_faceplant"]
+[ext_resource type="AudioStream" path="res://assets/audio/beaver_boing.wav" id="10_beaver"]
+[ext_resource type="AudioStream" path="res://assets/audio/goose_honk.wav" id="11_goose"]
+[ext_resource type="AudioStream" path="res://assets/audio/syrup_boost.wav" id="12_syrup"]
+[ext_resource type="AudioStream" path="res://assets/audio/sasquatch_smash.wav" id="13_sasquatch"]
+[ext_resource type="AudioStream" path="res://assets/audio/new_record.wav" id="14_record"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result"]
+bg_color = Color(0.06, 0.14, 0.25, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.88, 0.28, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="BgLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="BgA" type="Sprite2D" parent="BgLayer"]
+position = Vector2(640, 360)
+texture = ExtResource("3_bg")
+
+[node name="BgB" type="Sprite2D" parent="BgLayer"]
+position = Vector2(1920, 360)
+texture = ExtResource("3_bg")
+
+[node name="WorldDraw" type="Node2D" parent="."]
+script = ExtResource("2_drawer")
+
+[node name="BonusContainer" type="Node2D" parent="."]
+
+[node name="MooseSprite" type="Sprite2D" parent="."]
+position = Vector2(236, 504)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_moose")
+hframes = 4
+
+[node name="HareSprite" type="Sprite2D" parent="."]
+position = Vector2(340, 118)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("5_hare")
+hframes = 5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopLeft" type="VBoxContainer" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 500.0
+offset_bottom = 90.0
+
+[node name="ModeLabel" type="Label" parent="HudLayer/TopLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "MODE ARCADE"
+
+[node name="RecordLabel" type="Label" parent="HudLayer/TopLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "RECORD : 0.0 m"
+
+[node name="TopRight" type="VBoxContainer" parent="HudLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 105.0
+grow_horizontal = 0
+
+[node name="DistanceLabel" type="Label" parent="HudLayer/TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+text = "0.0 m"
+horizontal_alignment = 2
+
+[node name="SpeedLabel" type="Label" parent="HudLayer/TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 19
+text = "0 km/h"
+horizontal_alignment = 2
+
+[node name="PromptLabel" type="Label" parent="HudLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 30
+text = "[BOUTON A / ESPACE] SAUTER !"
+horizontal_alignment = 1
+
+[node name="PopupLabel" type="Label" parent="HudLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -170.0
+offset_right = 300.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 44
+text = "SLAPSHOT PARFAIT !"
+horizontal_alignment = 1
+
+[node name="AltitudeLabel" type="Label" parent="HudLayer"]
+visible = false
+offset_right = 140.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "▲ 20 m"
+horizontal_alignment = 1
+
+[node name="ResultPanel" type="PanelContainer" parent="HudLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -140.0
+offset_right = 330.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result")
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/ResultPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="HudLayer/ResultPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResultTitle" type="Label" parent="HudLayer/ResultPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 38
+text = "DISTANCE : 0.0 m"
+horizontal_alignment = 1
+
+[node name="ResultBody" type="Label" parent="HudLayer/ResultPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Meilleure distance : 0.0 m"
+horizontal_alignment = 1
+
+[node name="ResultHint" type="Label" parent="HudLayer/ResultPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+text = "[BOUTON A / ESPACE] Rejouer   •   [ESC / B] Menu"
+horizontal_alignment = 1
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="SfxJump" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_jump")
+
+[node name="SfxSlapshot" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_slapshot")
+
+[node name="SfxBounce" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_bounce")
+
+[node name="SfxFaceplant" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("9_faceplant")
+
+[node name="SfxBeaver" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("10_beaver")
+
+[node name="SfxGoose" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("11_goose")
+
+[node name="SfxSyrup" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("12_syrup")
+
+[node name="SfxSasquatch" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("13_sasquatch")
+
+[node name="SfxRecord" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("14_record")
